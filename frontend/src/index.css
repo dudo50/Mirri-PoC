@@ -1,0 +1,252 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --primary: #3b5bdb;
+  --primary-hover: #2f4ac1;
+  --success: #2f9e44;
+  --danger: #c92a2a;
+  --warning: #e67700;
+  --text: #1a1a2e;
+  --muted: #64748b;
+  --radius: 10px;
+  --shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ── Layout ── */
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo { font-weight: 700; font-size: 1rem; letter-spacing: -0.02em; color: var(--primary); }
+
+.wallet-bar { display: flex; align-items: center; gap: 0.5rem; }
+
+.addr {
+  font-family: monospace;
+  font-size: 0.85rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+
+/* ── Login ── */
+.login-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem; }
+
+.login-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.login-card h2 { font-size: 1.25rem; font-weight: 700; }
+
+/* ── Main ── */
+.main { flex: 1; display: flex; flex-direction: column; padding: 1.5rem 2rem; max-width: 900px; width: 100%; margin: 0 auto; }
+
+.tabs { display: flex; gap: 0.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.5rem; }
+
+.tab-btn {
+  padding: 0.6rem 1rem;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; }
+
+/* ── Panel titles ── */
+.panel-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.25rem; }
+.panel-desc { color: var(--muted); font-size: 0.875rem; margin-bottom: 1.5rem; }
+
+/* ── Form elements ── */
+.field { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+.field label { font-size: 0.85rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+.input, .select {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: var(--surface);
+  color: var(--text);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+}
+.input:focus, .select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59,91,219,0.12); }
+.input.mono { font-family: monospace; font-size: 0.85rem; }
+
+.hint { font-size: 0.78rem; color: var(--muted); }
+
+/* ── Buttons ── */
+.btn {
+  padding: 0.6rem 1.2rem;
+  border-radius: 7px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background 0.15s, opacity 0.15s;
+}
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn.primary { background: var(--primary); color: #fff; }
+.btn.primary:hover:not(:disabled) { background: var(--primary-hover); }
+.btn.ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn.ghost:hover:not(:disabled) { background: var(--bg); }
+.btn.danger { background: var(--danger); color: #fff; }
+.btn.danger:hover:not(:disabled) { background: #b52424; }
+
+/* ── Alerts ── */
+.alert {
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+.alert.error   { background: #fff5f5; color: var(--danger); border-bottom: 1px solid #ffc9c9; }
+.alert.success { background: #ebfbee; color: var(--success); border-radius: var(--radius); border: 1px solid #b2f2bb; margin-bottom: 1rem; }
+.close { background: none; border: none; font-size: 1.1rem; cursor: pointer; opacity: 0.6; }
+
+/* ── Status pill ── */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 1rem;
+  margin-top: 1rem;
+}
+.status-pill.valid   { background: #ebfbee; color: var(--success); }
+.status-pill.revoked { background: #fff5f5; color: var(--danger); }
+.status-pill.unknown { background: #f8f9fa; color: var(--muted); }
+
+/* ── Badges ── */
+.badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.badge.owner  { background: #e7f5ff; color: #1971c2; }
+.badge.issuer { background: #ebfbee; color: #2b8a3e; }
+.badge.signer { background: #fff3bf; color: #e67700; }
+
+/* ── Proposal cards ── */
+.proposals { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; }
+.proposal-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.proposal-card.executed { opacity: 0.55; }
+
+.proposal-hash { font-family: monospace; font-size: 0.8rem; color: var(--muted); word-break: break-all; }
+.vote-count { font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
+
+/* ── Divider ── */
+.divider { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+
+/* ── Muted text ── */
+.muted { color: var(--muted); }
+
+/* ── Tx link ── */
+.tx-info { font-family: monospace; font-size: 0.78rem; color: var(--muted); margin-top: 0.5rem; word-break: break-all; }
+
+/* ── PDF drop zone ── */
+.drop-zone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 2rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  margin-bottom: 1rem;
+  min-height: 120px;
+}
+.drop-zone:hover { border-color: var(--primary); background: #f0f4ff; }
+.drop-zone.dragging { border-color: var(--primary); background: #e8eeff; }
+
+/* ── Hash display box ── */
+.hash-box {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #f8f9fa;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 1rem;
+}
+.hash-label { font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+.hash-value { font-family: monospace; font-size: 0.78rem; color: var(--text); word-break: break-all; flex: 1; }
+
+/* ── Certificate row ── */
+.cert-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+}
+.cert-hash { font-family: monospace; font-size: 0.8rem; color: var(--text); word-break: break-all; }
+.status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── Existing proposal notice ── */
+.existing-proposal {
+  border: 1px solid #ffd8a8;
+  background: #fff9db;
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}

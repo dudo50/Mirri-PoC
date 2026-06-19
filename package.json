@@ -1,0 +1,14 @@
+{
+  "name": "mirri-poc",
+  "version": "1.0.0",
+  "description": "Certificate Registry PoC on Hyperledger Besu (QBFT)",
+  "scripts": {
+    "compile": "hardhat compile",
+    "deploy": "hardhat run scripts/deploy.js --network besu",
+    "node": "hardhat node"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "hardhat": "^2.22.0"
+  }
+}
